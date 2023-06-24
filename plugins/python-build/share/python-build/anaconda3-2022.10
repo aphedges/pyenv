@@ -1,21 +1,21 @@
 case "$(anaconda_architecture 2>/dev/null || true)" in
 "Linux-aarch64" )
-  install_script "Anaconda3-2022.10-Linux-aarch64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-aarch64.sh#dac187c9fa6cae4ad663937f0ef79c8f" "anaconda" verify_py39
+  install_script "Anaconda3-2022.10-Linux-aarch64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-aarch64.sh#fbadbfae5992a8c96af0a4621262080eea44e22baee2172e3dfb640f5cf8d22d" "anaconda" verify_py39
   ;;
 "Linux-ppc64le" )
-  install_script "Anaconda3-2022.10-Linux-ppc64le" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-ppc64le.sh#8dee159ac42f80eca8ce99ddbfd94099" "anaconda" verify_py39
+  install_script "Anaconda3-2022.10-Linux-ppc64le" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-ppc64le.sh#8fdebc79f63b74daad421a2674d43299fa9c5007d85cf00e8dc1a81fbf2787e4" "anaconda" verify_py39
   ;;
 "Linux-s390x" )
-  install_script "Anaconda3-2022.10-Linux-s390x" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-s390x.sh#ef2a6accc4d0d77756130198cb481358" "anaconda" verify_py39
+  install_script "Anaconda3-2022.10-Linux-s390x" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-s390x.sh#f5ccc24aedab1f3f9cccf1945ca1061bee194fa42a212ec26425f3b77fdd943a" "anaconda" verify_py39
   ;;
 "Linux-x86_64" )
-  install_script "Anaconda3-2022.10-Linux-x86_64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-x86_64.sh#80256bd7a55509665c4179fd61516745" "anaconda" verify_py39
+  install_script "Anaconda3-2022.10-Linux-x86_64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-Linux-x86_64.sh#e7ecbccbc197ebd7e1f211c59df2e37bc6959d081f2235d387e08c9026666acd" "anaconda" verify_py39
   ;;
 "MacOSX-arm64" )
-  install_script "Anaconda3-2022.10-MacOSX-arm64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-MacOSX-arm64.sh#3a5d726f90e11270990e520905cf8466" "anaconda" verify_py39
+  install_script "Anaconda3-2022.10-MacOSX-arm64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-MacOSX-arm64.sh#200700077db8eed762fbc996b830c3f8cc5a2bb7d6b20bb367147eb35f2dcc72" "anaconda" verify_py39
   ;;
 "MacOSX-x86_64" )
-  install_script "Anaconda3-2022.10-MacOSX-x86_64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-MacOSX-x86_64.sh#83fe2cbd4b32eeb63e99c3e15d72be85" "anaconda" verify_py39
+  install_script "Anaconda3-2022.10-MacOSX-x86_64" "https://repo.anaconda.com/archive/Anaconda3-2022.10-MacOSX-x86_64.sh#dfcd1431a8206506799cb142b04d2db3be8a28671e5c3672920c09c71246dde0" "anaconda" verify_py39
   ;;
 * )
   { echo

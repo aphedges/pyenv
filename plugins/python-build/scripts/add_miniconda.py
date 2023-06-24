@@ -365,7 +365,7 @@ if __name__ == "__main__":
     existing_versions = set()
     available_specs = set()
     for name,repo in ("miniconda",MINICONDA_REPO),("anaconda",ANACONDA_REPO):
-        existing_versions |= set(get_existing_condas(name))
+        # existing_versions |= set(get_existing_condas(name))
         available_specs |= set(get_available_condas(name, repo))
 
     # version triple to triple-ified spec to raw spec
@@ -397,6 +397,8 @@ if __name__ == "__main__":
         specs = list(d.values())
         fpath = out_dir / ver.to_filename()
         script_str = make_script(specs)
+        if fpath.read_text() == script_str:
+            continue
         logger.info("Writing script for %s", ver)
         if parsed.dry_run:
             print(f"Would write spec to {fpath}:\n" + textwrap.indent(script_str, "  "))
