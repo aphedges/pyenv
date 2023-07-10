@@ -328,7 +328,8 @@ def get_available_condas(name, repo):
                 logger.debug("Found remote %(name)s version %(s)s", locals())
                 yield s
         except ValueError:
-            pass
+            logger.error("Unable to parse available version %s", fname)
+            raise
 
 
 def key_fn(spec: CondaSpec):
