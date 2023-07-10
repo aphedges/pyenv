@@ -122,6 +122,8 @@ class PyVersion(StrEnum):
 @total_ordering
 class VersionStr(str):
     def info(self):
+        if self == "latest":
+            return (float("inf"),)
         return tuple(int(n) for n in self.replace("-", ".").split("."))
 
     def __eq__(self, other):
