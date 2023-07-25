@@ -80,6 +80,8 @@ class SupportedOS(StrEnum):
 class SupportedArch(StrEnum):
     AARCH64 = "aarch64"
     ARM64 = "arm64"
+    ARMV6L = "armv6l"
+    ARMV7L = "armv7l"
     PPC64LE = "ppc64le"
     S390X = "s390x"
     X86_64 = "x86_64"
