@@ -1,1 +1,2 @@
+packaging>=20.0 # Needed for `Version.major` and `Version.minor`
 requests-html
