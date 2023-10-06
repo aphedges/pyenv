@@ -118,7 +118,7 @@ os_information() {
 
 is_mac() {
   [ "$(uname -s)" = "Darwin" ] || return 1
-  [ $# -eq 0 ] || [ "$(osx_version)" "$@" ]
+  [ $# -eq 0 ] || [ "$(osx_version)" -ge "$@" ]
 }
 
 can_use_homebrew() {
