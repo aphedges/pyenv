@@ -341,7 +341,7 @@ def key_fn(spec: CondaSpec):
     )
 
 
-if __name__ == "__main__":
+def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument(
         "-d",
@@ -406,3 +406,7 @@ if __name__ == "__main__":
         else:
             with open(fpath, "w") as f:
                 f.write(script_str)
+
+
+if __name__ == "__main__":
+    main()
