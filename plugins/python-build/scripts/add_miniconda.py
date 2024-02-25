@@ -11,15 +11,15 @@ Also ignores sub-patch releases if that major.minor.patch already exists,
 but otherwise, takes the latest sub-patch release for given OS/arch.
 Assumes all miniconda3 releases < 4.7 default to python 3.6, and anything else 3.7.
 """
-import textwrap
 from argparse import ArgumentParser
 from collections import defaultdict
 from enum import Enum
 from functools import total_ordering
-from pathlib import Path
-from typing import NamedTuple, List, Optional, DefaultDict, Dict
 import logging
+from pathlib import Path
 import string
+import textwrap
+from typing import DefaultDict, Dict, List, NamedTuple, Optional
 
 import requests_html
 
@@ -90,7 +90,7 @@ class Flavor(StrEnum):
     ANACONDA = "anaconda"
     MINICONDA = "miniconda"
 
-    
+
 class TFlavor(StrEnum):
     ANACONDA = "Anaconda"
     MINICONDA = "Miniconda"
@@ -194,17 +194,17 @@ class CondaVersion(NamedTuple):
                 return PyVersion.PY37
         if self.flavor == "anaconda":
             # https://docs.anaconda.com/free/anaconda/reference/release-notes/
-            if v >= (2023,7):
+            if v >= (2023, 7):
                 return PyVersion.PY311
-            if v >= (2023,3):
+            if v >= (2023, 3):
                 return PyVersion.PY310
-            if v >= (2021,11):
+            if v >= (2021, 11):
                 return PyVersion.PY39
-            if v >= (2020,7):
+            if v >= (2020, 7):
                 return PyVersion.PY38
-            if v >= (2020,2):
+            if v >= (2020, 2):
                 return PyVersion.PY37
-            if v >= (5,3,0):
+            if v >= (5, 3, 0):
                 return PyVersion.PY37
             return PyVersion.PY36
 
@@ -286,7 +286,7 @@ def get_existing_condas(name):
 
     :returns: A generator of :class:`CondaVersion` objects.
     """
-    logger.info("Getting known %(name)s versions",locals())
+    logger.info("Getting known %(name)s versions", locals())
     for p in out_dir.iterdir():
         entry_name = p.name
         if not p.is_file() or not entry_name.startswith(name):
@@ -307,7 +307,7 @@ def get_available_condas(name, repo):
     :returns: A generator of :class:`CondaSpec` objects for each release available for download
     except rolling releases.
     """
-    logger.info("Fetching remote %(name)s versions",locals())
+    logger.info("Fetching remote %(name)s versions", locals())
     session = requests_html.HTMLSession()
     response = session.get(repo)
     page: requests_html.HTML = response.html
@@ -344,11 +344,16 @@ def key_fn(spec: CondaSpec):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument(
-        "-d", "--dry-run", action="store_true",
+        "-d",
+        "--dry-run",
+        action="store_true",
         help="Do not write scripts, just report them to stdout",
     )
     parser.add_argument(
-        "-v", "--verbose", action="count", default=0,
+        "-v",
+        "--verbose",
+        action="count",
+        default=0,
         help="Increase verbosity of logging",
     )
     parsed = parser.parse_args()
@@ -364,20 +369,18 @@ if __name__ == "__main__":
 
     existing_versions = set()
     available_specs = set()
-    for name,repo in ("miniconda",MINICONDA_REPO),("anaconda",ANACONDA_REPO):
+    for name, repo in ("miniconda", MINICONDA_REPO), ("anaconda", ANACONDA_REPO):
         existing_versions |= set(get_existing_condas(name))
         available_specs |= set(get_available_condas(name, repo))
 
     # version triple to triple-ified spec to raw spec
-    to_add: DefaultDict[
-        CondaVersion, Dict[CondaSpec, CondaSpec]
-    ] = defaultdict(dict)
+    to_add: DefaultDict[CondaVersion, Dict[CondaSpec, CondaSpec]] = defaultdict(dict)
 
     logger.info("Checking for new versions")
     for s in sorted(available_specs, key=key_fn):
         key = s.version
         vv = key.version_str.info()
-        
+
         reason = None
         if key in existing_versions:
             reason = "already exists"
@@ -385,7 +388,7 @@ if __name__ == "__main__":
             reason = "too old"
         elif len(key.version_str.info()) >= 4 and "-" not in key.version_str:
             reason = "ignoring hotfix releases"
-        
+
         if reason:
             logger.debug("Ignoring version %(s)s (%(reason)s)", locals())
             continue
