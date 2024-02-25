@@ -28,6 +28,18 @@ test-build:
 bats:
 	git clone --depth 1 --branch v1.2.0 https://github.com/bats-core/bats-core.git bats
 
+.PHONY: black
+black:
+	pre-commit run --all-files black
+
+.PHONY: codespell
+codespell:
+	pre-commit run --all-files codespell
+
+.PHONY: ruff
+ruff:
+	pre-commit run --all-files ruff
+
 .PHONY: precommit
 precommit:
 	pre-commit run --all-files
