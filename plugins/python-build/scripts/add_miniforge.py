@@ -107,11 +107,16 @@ def add_version(release):
             logger.info("Did not find specs for %(distribution)s", locals())
 
 
-for release in requests.get(f"https://api.github.com/repos/{MINIFORGE_REPO}/releases").json():
-    version = release["tag_name"]
+def main():
+    for release in requests.get(f"https://api.github.com/repos/{MINIFORGE_REPO}/releases").json():
+        version = release["tag_name"]
 
-    logger.info("Looking for %(version)s in %(out_dir)s", locals())
+        logger.info("Looking for %(version)s in %(out_dir)s", locals())
 
-    if not list(out_dir.glob(f"*-{version}")):
-        logger.info("Downloading %(version)s", locals())
-        add_version(release)
+        if not list(out_dir.glob(f"*-{version}")):
+            logger.info("Downloading %(version)s", locals())
+            add_version(release)
+
+
+if __name__ == "__main__":
+    main()
