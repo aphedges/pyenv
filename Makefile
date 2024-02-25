@@ -27,3 +27,15 @@ test-build:
 
 bats:
 	git clone --depth 1 --branch v1.2.0 https://github.com/bats-core/bats-core.git bats
+
+.PHONY: precommit
+precommit:
+	pre-commit run --all-files
+
+.PHONY: check
+check: precommit
+
+.PHONY: install-dev
+install-dev:
+	pip install --upgrade pip
+	pip install --upgrade --upgrade-strategy eager -r requirements-dev.txt -r plugins/python-build/scripts/requirements.txt

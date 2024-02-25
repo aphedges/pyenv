@@ -2,6 +2,8 @@
 
 Install dependencies with `pip install -r requirements.txt`.
 
+Requires Python 3.8 or later.
+
 ## add_miniconda.py
 
 ```_add_miniconda
